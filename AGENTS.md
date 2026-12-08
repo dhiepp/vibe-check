@@ -31,9 +31,9 @@ they relate.>
 
 ### Do not touch
 
-Never edit these paths — propose the change and let the owner make it.
+Never edit these paths — propose the change instead.
 
-`<FILL-IN: a table of the paths an agent must not edit — vendored code, anything the user reserves — each with its owner.>`
+`<FILL-IN: a table of the paths an agent must not edit — vendored code, anything the user reserves — each with why.>`
 
 ### Architecture
 
@@ -78,13 +78,13 @@ Consistency beats local optimality: follow the patterns already in the codebase,
 ### Structure
 
 - Small functions and files, split along responsibility lines. Early returns over nesting. No magic numbers or strings.
-- Validate at system boundaries (user input, external APIs, files) and treat what crosses them as hostile: parameterised queries, escaped output, validated schemas, least privilege.
+- Validate at system boundaries (user input, external APIs, files) and treat what crosses them as hostile: parameterised queries, escaped output, validated input.
 - Never swallow an error. Where you handle one, log enough context to diagnose it later.
 
 ### Dependencies and scaffolding
 
 - Use a well-maintained library when it does the job better than hand-written code; don't reimplement a solved problem just to avoid a dependency. Prefer one the repo already has.
-- Install it with the package manager and say what it's for. Unsure whether it's warranted? Ask — don't silently go without. Once it's in use, keep it; confirm before removing an existing one.
+- Install it with the package manager and say what it's for. Unsure whether it's warranted? Ask — don't silently go without. Confirm before removing one.
 - Anything the toolchain can generate — UI components, migrations, boilerplate, codegen — is created with the official command, never hand-written or copied in. Never hand-edit output that's rebuilt from a source; change the source and regenerate.
 
 ### Testing
@@ -125,7 +125,8 @@ Consistency beats local optimality: follow the patterns already in the codebase,
 
 ### Version control
 
-- Small atomic commits explaining *why*. Follow the repo's existing message style (`<FILL-IN>`).
+- Small atomic commits explaining *why*.
+- Commit message style: `<FILL-IN: derive from git log — e.g. Conventional Commits, or "imperative subject, why in body">`.
 - Don't commit unless asked. Never push, force-push, rebase shared branches or delete branches without explicit instruction.
 
 ### Blast radius

@@ -57,11 +57,20 @@ make things up.
 
 ## Agent compatibility
 
-`AGENTS.md` in the repo root is read by many coding agents. If yours looks for a
-different filename, symlink it rather than keeping two copies in sync:
+`AGENTS.md` in the repo root is read by many coding agents. If yours looks for a different filename, don't keep two copies in sync.
+Where the tool supports imports, point the expected file at this one:
+
+```markdown
+<!-- CLAUDE.md -->
+@AGENTS.md
+```
+
+Otherwise symlink it. Note that Git on Windows checks symlinks out as plain
+text files unless `core.symlinks` is enabled, so prefer the import where it
+exists:
 
 ```bash
-ln -s AGENTS.md CLAUDE.md     # or .cursorrules, .github/copilot-instructions.md, ...
+ln -s AGENTS.md .cursorrules     # or .github/copilot-instructions.md, ...
 ```
 
 ## Tips
