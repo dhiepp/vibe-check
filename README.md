@@ -13,9 +13,9 @@ more than was asked for, or report success before checking. This template lists
 the conventions and workflow you'd otherwise keep repeating in prompts, so the
 agent reads them at the start of every task.
 
-It's one markdown file with nothing to install. The rules lean toward simplicity
-and small diffs, which won't suit every project or team, so change whatever
-doesn't fit.
+It's plain markdown with nothing to install: one file per project, plus an
+optional one for your whole machine. The rules lean toward simplicity and small
+diffs, which won't suit every project or team, so change whatever doesn't fit.
 
 ## What's inside
 
@@ -26,6 +26,9 @@ doesn't fit.
 | 3. Coding conventions | Naming over commenting, small functions, boundary validation, testing |
 | 4. Workflow | Think before coding, minimal diff, clean up, watch it actually work |
 | 5. Notes | Project-specific gotchas, kept short |
+
+[global/](global/) holds two machine-wide versions; see
+[Machine-wide file](#machine-wide-file).
 
 ## Usage
 
@@ -72,6 +75,42 @@ exists:
 ```bash
 ln -s AGENTS.md .cursorrules     # or .github/copilot-instructions.md, ...
 ```
+
+## Machine-wide file
+
+Most agents also read a user-level file that applies to every project on the
+machine. [global/](global/) has two versions. Pick one:
+
+| File | Use it when |
+|---|---|
+| [thin.md](global/thin.md) | Each project has its own `AGENTS.md`. It adds only what a project file can't cover: changes outside the repo, secrets, and a nudge when a repo has no instructions. |
+| [full.md](global/full.md) | You'd rather not keep a file per project. It brings the template's general rules (documentation, coding conventions, workflow) to every repo. |
+
+Don't pair `full.md` with project `AGENTS.md` files, or the rules load twice.
+Once you start adding project files, switch to `thin.md`.
+
+Unlike the project template, there's nothing to fill in. Copy it into the file
+your agent reads, or append it if you already have one (`~` is your home
+folder, `%USERPROFILE%` on Windows):
+
+| Agent | User-level file |
+|---|---|
+| Claude Code | `~/.claude/CLAUDE.md` |
+| GitHub Copilot (CLI and VS Code) | `~/.copilot/copilot-instructions.md` |
+| Codex | `~/.codex/AGENTS.md` |
+| Gemini CLI | `~/.gemini/GEMINI.md` |
+| opencode | `~/.config/opencode/AGENTS.md` |
+
+For other agents, look for "global" or "user" rules in their docs.
+
+Both versions tell the agent that a repo's own instructions win. Claude Code and
+Copilot, for example, load both levels without deciding which one takes
+precedence, so the file has to say it.
+
+To make it yours, add a few lines for what an agent can't find out on its own:
+the language to reply in, tools you prefer (`pnpm` over `npm`, say), how much to
+explain. Skip what the harness already tells it, like the OS and shell. The file
+loads in every session of every repo, so keep it short.
 
 ## Tips
 
